@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Card -->
+        <div class="card">
+
+            <!-- Logo / Header -->
+            <div class="card-header">
+                <div class="logo">🔐</div>
+                <h1 id="formTitle">Welcome Back</h1>
+                <p id="formSubtitle">Log in to your account</p>
+            </div>
+
+            <!-- === LOGIN FORM === -->
+            <form id="loginForm" class="form" onsubmit="handleLogin(event)">
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+                </div>
+                <p class="error" id="loginError"></p>
+                <button type="submit" class="btn">Log In</button>
+            </form>
+
+            <!-- === REGISTER FORM === -->
+            <form id="registerForm" class="form hidden" onsubmit="handleRegister(event)">
+                <div class="field">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required minlength="2">
+                </div>
+                <div class="field">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                <div class="field">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+                </div>
+                <div class="field">
+                    <label for="regConfirm">Confirm Password</label>
+                    <input type="password" id="regConfirm" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+                </div>
+                <p class="error" id="registerError"></p>
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+
+            <!-- Switch -->
+            <div class="switch" id="switchText">
+                Don't have an account? <a href="#" id="switchLink" onclick="showRegister()">Sign up</a>
+            </div>
+
+            <!-- Success message (hidden) -->
+            <div class="success hidden" id="successBox">
+                <span>✓</span>
+                <p id="successMsg"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
